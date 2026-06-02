@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+    xmlns:http="http://www.mulesoft.org/schema/mule/http"
+    xmlns="http://www.mulesoft.org/schema/mule/core"
+    xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+    <http:listener-config name="httpListenerConfig" doc:name="HTTP Listener config">
+        <http:listener-connection host="0.0.0.0" port="8081" />
+    </http:listener-config>
+
+    <flow name="healthFlow">
+        <http:listener config-ref="httpListenerConfig" path="/health" allowedMethods="GET" doc:name="GET /health" />
+        <ee:transform doc:name="Build Health Response">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  status: "ok",
+  message: "MuleSoft API is running"
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+
+    <flow name="apiStatsFlow">
+        <http:listener config-ref="httpListenerConfig" path="/api-stats" allowedMethods="GET" doc:name="GET /api-stats" />
+        <ee:transform doc:name="Build API Stats Response">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  apiName: "sample-api",
+  requestCount: 1250,
+  successCount: 1210,
+  errorCount: 40,
+  availability: "96.8%"
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+
+    <flow name="apiStatsDetailFlow">
+        <http:listener config-ref="httpListenerConfig" path="/api-stats/detail" allowedMethods="GET" doc:name="GET /api-stats/detail" />
+        <ee:transform doc:name="Build API Stats Detail Response">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  apiName: "sample-api",
+  generatedAt: now() as String,
+  summary: {
+    requestCount: 1250,
+    successCount: 1210,
+    errorCount: 40,
+    availability: "96.8%"
+  },
+  metrics: {
+    averageResponseTimeMs: 245,
+    p95ResponseTimeMs: 420,
+    throughputPerMinute: 88
+  },
+  statusBreakdown: [
+    {
+      statusCode: 200,
+      count: 1210
+    },
+    {
+      statusCode: 400,
+      count: 18
+    },
+    {
+      statusCode: 500,
+      count: 22
+    }
+  ]
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+
+    <flow name="apiStatsByDateFlow">
+        <http:listener config-ref="httpListenerConfig" path="/api-stats/date" allowedMethods="GET" doc:name="GET /api-stats/date" />
+        <ee:transform doc:name="Build API Stats By Date Response">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+var targetDate = attributes.queryParams.targetDate default null
+---
+{
+  apiName: "sample-api",
+  targetDate: targetDate,
+  queryType: "by-date",
+  summary: {
+    requestCount: if (targetDate == "2026-05-28") 312 else 0,
+    successCount: if (targetDate == "2026-05-28") 301 else 0,
+    errorCount: if (targetDate == "2026-05-28") 11 else 0,
+    availability: if (targetDate == "2026-05-28") "96.5%" else "0%"
+  },
+  message: if (targetDate != null)
+    "API stats retrieved by target date"
+  else
+    "targetDate query parameter is missing"
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+
+    <flow name="apiStatsErrorsFlow">
+        <http:listener config-ref="httpListenerConfig" path="/api-stats/errors" allowedMethods="GET" doc:name="GET /api-stats/errors" />
+        <ee:transform doc:name="Build API Stats Errors Response">
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  apiName: "sample-api",
+  totalErrorCount: 40,
+  errors: [
+    {
+      statusCode: 400,
+      count: 15
+    },
+    {
+      statusCode: 500,
+      count: 25
+    }
+  ]
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+    </flow>
+
+</mule>

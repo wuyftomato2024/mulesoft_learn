@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 83,
+  "criticalExtensionOIDs": [
+    "felis",
+    "dictum"
+  ],
+  "extendedKeyUsage": [
+    "dui",
+    "ac",
+    "dolor"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "Fusce"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Carlton",
+      "type": 83
+    }
+  ],
+  "issuerDN": {
+    "commonName": "nibh",
+    "name": "Chase"
+  },
+  "issuerUniqueID": [
+    false,
+    true,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Alisha"
+  },
+  "keyUsage": [
+    true,
+    false,
+    true
+  ],
+  "name": "Dallas",
+  "nonCriticalExtensionOIDs": [
+    "sodales",
+    "erat"
+  ],
+  "notAfter": "2023-03-28",
+  "notBefore": "2021-09-10",
+  "publicKey": {
+    "algorithm": "a",
+    "modulus": 49,
+    "params": 8,
+    "publicKey": "at"
+  },
+  "serialNumber": 25,
+  "serialNumberObject": {
+    "serialNumber": 32
+  },
+  "sigAlgName": "sodales",
+  "sigAlgOID": "nunc",
+  "subjectAlternativeNames": [
+    {
+      "name": "Cristopher",
+      "type": 75
+    }
+  ],
+  "subjectDN": {
+    "commonName": "dui",
+    "name": "Alden"
+  },
+  "subjectX500Principal": {
+    "name": "Carlo"
+  },
+  "type": "aliquam",
+  "version": 82
+}

@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 73,
+  "criticalExtensionOIDs": [
+    "elit",
+    "ipsum"
+  ],
+  "extendedKeyUsage": [
+    "Fusce",
+    "ac",
+    "elit"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "lectus"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alysa",
+      "type": 91
+    }
+  ],
+  "issuerDN": {
+    "commonName": "Nunc",
+    "name": "Chang"
+  },
+  "issuerUniqueID": [
+    true,
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Allie"
+  },
+  "keyUsage": [
+    false,
+    false,
+    false
+  ],
+  "name": "Damion",
+  "nonCriticalExtensionOIDs": [
+    "Fusce",
+    "molestie",
+    "Lorem"
+  ],
+  "notAfter": "2024-03-23",
+  "notBefore": "2021-08-03",
+  "publicKey": {
+    "algorithm": "consectetur",
+    "modulus": 11,
+    "params": 62,
+    "publicKey": "Nam"
+  },
+  "serialNumber": 6,
+  "serialNumberObject": {
+    "serialNumber": 82
+  },
+  "sigAlgName": "risus",
+  "sigAlgOID": "pretium",
+  "subjectAlternativeNames": [
+    {
+      "name": "Dalton",
+      "type": 10
+    }
+  ],
+  "subjectDN": {
+    "commonName": "at",
+    "name": "Alex"
+  },
+  "subjectX500Principal": {
+    "name": "Bruno"
+  },
+  "type": "adipiscing",
+  "version": 50
+}

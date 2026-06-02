@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 34,
+  "criticalExtensionOIDs": [
+    "In",
+    "faucibus"
+  ],
+  "extendedKeyUsage": [
+    "risus",
+    "semper"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "lectus"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alena",
+      "type": 36
+    }
+  ],
+  "issuerDN": {
+    "commonName": "felis",
+    "name": "Aaron"
+  },
+  "issuerUniqueID": [
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Aja"
+  },
+  "keyUsage": [
+    false,
+    true,
+    false
+  ],
+  "name": "Aja",
+  "nonCriticalExtensionOIDs": [
+    "consectetur",
+    "erat",
+    "a"
+  ],
+  "notAfter": "2021-06-22",
+  "notBefore": "2026-02-05",
+  "publicKey": {
+    "algorithm": "Lorem",
+    "modulus": 71,
+    "params": 88,
+    "publicKey": "semper"
+  },
+  "serialNumber": 54,
+  "serialNumberObject": {
+    "serialNumber": 10
+  },
+  "sigAlgName": "aliquam",
+  "sigAlgOID": "Nunc",
+  "subjectAlternativeNames": [
+    {
+      "name": "Albertha",
+      "type": 62
+    }
+  ],
+  "subjectDN": {
+    "commonName": "a",
+    "name": "Aleida"
+  },
+  "subjectX500Principal": {
+    "name": "Agueda"
+  },
+  "type": "a",
+  "version": 0
+}
